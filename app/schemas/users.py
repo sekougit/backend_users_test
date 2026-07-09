@@ -5,9 +5,9 @@ from enum import Enum
 
 
 class UserType(str, Enum):
-    etudiant = "etudiant"
-    professeur = "professeur"
-    personnel_administratif = "personnel_administratif"
+    etudiant = "Etudiant"
+    professeur = "Professeur"
+    personnel_administratif = "Personnel administratif"
 
 
 class UserBase(BaseModel):

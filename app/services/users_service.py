@@ -30,7 +30,7 @@ def create_user(db: Session, user_data: UserCreate) -> User:
         lastname=user_data.lastname,
         email=user_data.email,
         phone=user_data.phone,
-        type=user_data.type,
+        type=user_data.type.value,
         password_hash=hash_password(user_data.password),
     )
     db.add(new_user)

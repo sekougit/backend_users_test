@@ -6,9 +6,9 @@ from app.database import Base
 
 
 class UserType(str, enum.Enum):
-    etudiant = "etudiant"
-    professeur = "professeur"
-    personnel_administratif = "personnel_administratif"
+    etudiant = "Etudiant"
+    professeur = "Professeur"
+    personnel_administratif = "Personnel administratif"
 
 
 class User(Base):
@@ -20,7 +20,21 @@ class User(Base):
     email = Column(String(150), unique=True, index=True, nullable=False)
     phone = Column(String(20), nullable=True)
     password_hash = Column(String(255), nullable=False)
-    type = Column(Enum(UserType), default=UserType.etudiant, nullable=False)
+    type = Column(
+        Enum(
+            UserType,
+            values_callable=lambda enum_class: [
+                e.value for e in enum_class
+            ]
+        ),
+        nullable=False,
+        default=UserType.etudiant
+    )
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+    updated_at = Column(
+    DateTime(timezone=True),
+    server_default=func.now(),
+    onupdate=func.now(),
+    nullable=False
+)
